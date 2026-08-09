@@ -11,3 +11,6 @@
 # Vite output is immutable build output and may contain intentional whitespace.
 site/assets/** binary
 site/favicon.ico binary
+
+# Preserve analyzed Realmz blobs byte-for-byte and suppress generated-snapshot diffs.
+site/source/** binary

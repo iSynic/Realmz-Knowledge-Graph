@@ -8,7 +8,7 @@ The published dashboard is available at:
 
 **https://isynic.github.io/Realmz-Knowledge-Graph/**
 
-The static site supports graph navigation, search, architectural layers, guided tours, and exports. Source-code viewing and live working-tree staleness checks are local-dashboard features and are not available on GitHub Pages.
+The static site supports graph navigation, search, architectural layers, guided tours, exports, and inline viewing of graph-referenced Realmz source files. The source viewer serves a textual snapshot read directly from the analyzed Realmz commit; live working-tree staleness checks remain a local-dashboard feature.
 
 ## Provenance
 
@@ -26,6 +26,7 @@ The canonical merged graph is [`.ua/knowledge-graph.json`](.ua/knowledge-graph.j
 - `.ua/realmz-format-knowledge-graph.json` — mergeable format subgraph.
 - `.ua/tools/` — local enrichment generators, schemas, bridge source, and tests.
 - `site/` — static dashboard deployed to GitHub Pages.
+- `site/source-manifest.json` and `site/source/` — commit-locked textual source snapshot used by the inline viewer.
 - `scripts/Build-Pages.ps1` — reproducible local static-site build.
 
 No extracted images, audio, decoded text payloads, resource names, or raw resource bytes are stored in the enrichment inventory. The Rust `target/` directory is intentionally excluded because it is a reproducible compiler cache rather than part of the graph.
@@ -36,10 +37,11 @@ The build script expects a local checkout of Understand Anything 2.9.4 with depe
 
 ```powershell
 .\scripts\Build-Pages.ps1 `
-  -PluginRoot "C:\Users\Eric\.understand-anything\repo\understand-anything-plugin"
+  -PluginRoot "C:\Users\Eric\.understand-anything\repo\understand-anything-plugin" `
+  -RealmzRoot "F:\Realmz Knowledge Graph"
 ```
 
-GitHub Actions publishes the committed `site/` directory. It does not regenerate the graph or contact the Realmz and Providence repositories.
+The build refuses a Realmz checkout whose `HEAD` does not match the commit recorded in the graph. It publishes only graph-referenced textual files under `src/`, selected project scripts, and top-level build/documentation files; game data, fonts, resource forks, vendored dependencies, generated `.ua` content, and binary files are excluded. GitHub Actions publishes the committed `site/` directory. It does not regenerate the graph or contact the Realmz and Providence repositories.
 
 ## Licensing
 

@@ -1,0 +1,187 @@
+//
+//  RealmzCocoa.c
+//  Realmz
+//
+//  Created by Dan Applegate on 4/21/24.
+//
+#include "RealmzCocoa.h"
+
+#include <SDL3/SDL_events.h>
+#include <time.h>
+
+#include "ResourceManager.h"
+#include "SoundManager.h"
+#include "WindowManager.h"
+
+GDevice gDevice;
+GDPtr gDevicePtr;
+PrefRecord prefs;
+PrefPtr prefsPtr;
+PixMap gdPixMap;
+PixMapPtr gdPixMapPtr;
+
+static inline void cpyRect(const Rect* src, Rect* dst) {
+  dst->top = src->top;
+  dst->left = src->left;
+  dst->bottom = src->bottom;
+  dst->right = src->right;
+}
+
+void GetSoundVol(short* x) {
+  uint32_t v;
+  GetDefaultOutputVolume(&v);
+  *x = v >> 16;
+}
+
+Boolean IsColorGammaAvailable(void) {
+  return TRUE;
+}
+
+OSErr FadeToBlack(UInt16 numSteps, FadeType typeOfFade) {
+  return 0;
+}
+
+OSErr FadeToGamma(GammaRef to, UInt16 numSteps, FadeType typeOfFade) {
+  return 0;
+}
+
+OSErr GetDefaultOutputVolume(uint32_t* level) {
+  return 0;
+}
+
+GDHandle GetGDevice(void) {
+  return NULL;
+}
+
+GDHandle GetMainDevice(void) {
+  gDevice.gdRect.top = 0;
+  gDevice.gdRect.left = 0;
+  gDevice.gdRect.right = 800;
+  gDevice.gdRect.bottom = 600;
+
+  gdPixMap.bounds = gDevice.gdRect;
+  gdPixMap.pixelSize = 32;
+  gdPixMapPtr = &gdPixMap;
+  gDevice.gdPMap = &gdPixMapPtr;
+
+  gDevicePtr = &gDevice;
+
+  return &gDevicePtr;
+}
+
+void BeginUpdate(WindowPtr theWindow) {
+}
+
+int16_t DIBadMount(Point where, int32_t evtMessage) {
+  return 0;
+}
+
+void HiliteMenu(int16_t menuID) {
+}
+
+void SetItemIcon(MenuHandle theMenu, int16_t item, int16_t iconIndex) {
+  MM_SetItemIcon(theMenu, item, iconIndex);
+}
+
+void SelectDialogItemText(DialogPtr theDialog, int16_t itemNo, int16_t strtSel, int16_t endSel) {
+}
+
+RgnHandle NewRgn(void) {
+  return NULL;
+}
+
+void RectRgn(RgnHandle rgn, const Rect* r) {
+}
+
+int32_t DragGrayRgn(RgnHandle theRgn, Point startPt, const Rect* boundsRect, const Rect* slopRect,
+    int16_t axis, Ptr actionProc) {
+  return 0;
+}
+
+void ExitToShell(void) {
+  WM_SavePrefs();
+  exit(EXIT_SUCCESS);
+}
+
+int16_t OpenDeskAcc(ConstStr255Param deskAccName) {
+  return 0;
+}
+
+void EndUpdate(WindowPtr theWindow) {
+}
+
+Boolean LockPixels(PixMapHandle pm) {
+  return FALSE;
+}
+
+Size MaxMem(Size* grow) {
+  return 0;
+}
+
+void OffsetRect(Rect* r, uint16_t dh, uint16_t dv) {
+  r->left += dh;
+  r->right += dh;
+  r->top += dv;
+  r->bottom += dv;
+}
+
+OSErr SetDepth(GDHandle aDevice, uint16_t depth, uint16_t whichFlags, uint16_t flags) {
+  return 0;
+}
+
+OSErr StartFading(GammaRef* returnedInitialState) {
+  return 0;
+}
+
+void StopFading(GammaRef initialState, Boolean restore) {
+}
+
+void SysBeep(uint16_t duration) {
+}
+
+void UnlockPixels(PixMapHandle pm) {
+}
+
+void LMSetMBarHeight(int16_t h) {
+}
+
+void CopyRgn(RgnHandle srcRgn, RgnHandle dstRgn) {
+}
+
+RgnHandle GetGrayRgn(void) {
+  return NULL;
+}
+
+void UnionRgn(RgnHandle srcRgnA, RgnHandle srcRgnB, RgnHandle dstRgn) {
+}
+
+void SectRgn(RgnHandle srcRgnA, RgnHandle srcRgnB, RgnHandle dstRgn) {
+}
+
+void PaintOne(WindowPeek window, RgnHandle clobberedRgn) {
+}
+
+void SFGetFile(Point where, const Str255 prompt, Ptr fileFilter, int16_t numTypes, SFTypeList typeList,
+    Ptr dlgHook, SFReply* reply) {
+}
+
+void SFPutFile(Point where, const Str255 prompt, const Str255 origName, Ptr dlgHook, SFReply* reply) {
+}
+
+OSErr GetProcessInformation(const ProcessSerialNumber* PSN, ProcessInfoRecPtr info) {
+  return 0;
+}
+
+void InitWindows(void) {
+  WindowManager_Init();
+}
+
+void InitRealmzCocoa() {
+  // On Classic Mac OS, the system does this automatically when the
+  // application is loaded.
+  FSSpec spec;
+  FSMakeFSSpec(0, 0, "\p:realmz", &spec);
+  if (FSpOpenResFile(&spec, fsRdPerm) < 0) {
+    fprintf(stderr, "WARNING: Cannot open the Realmz application resource file\n");
+  }
+}
