@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "realmz-format-inventory.schema.json",
+  "title": "Realmz Format Inventory",
+  "type": "object",
+  "required": ["schemaVersion", "generatorVersion", "generatedAt", "source", "summary", "files"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "generatorVersion": { "type": "string" },
+    "generatedAt": { "type": "string" },
+    "source": {
+      "type": "object",
+      "required": ["realmzRoot", "realmzCommit", "providenceRoot", "providenceCommit", "scanResultSha256"],
+      "additionalProperties": false,
+      "properties": {
+        "realmzRoot": { "type": "string" },
+        "realmzCommit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "providenceRoot": { "type": "string" },
+        "providenceCommit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "scanResultSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["scannedFiles", "appleSingleFiles", "appleDoubleFiles", "rawResourceForks", "resourceEntries", "resourceTypes", "semanticScenarioFiles", "scenarioSupportFiles", "nameMatchedCandidates"],
+      "additionalProperties": { "type": "integer", "minimum": 0 }
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "sizeBytes", "sha256", "classification", "confidence", "parserStatus", "diagnostics"],
+        "properties": {
+          "path": { "type": "string" },
+          "sizeBytes": { "type": "integer", "minimum": 0 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "classification": { "enum": ["verified-wrapper", "verified-raw-resource-fork", "semantic-scenario-file", "scenario-support-file", "name-matched-candidate", "unsupported", "malformed"] },
+          "confidence": { "enum": ["verified", "semantic", "candidate", "unsupported", "malformed"] },
+          "parserStatus": { "type": "string" },
+          "wrapper": { "type": ["object", "null"] },
+          "resourceFork": { "type": ["object", "null"] },
+          "native": { "type": ["object", "null"] },
+          "diagnostics": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

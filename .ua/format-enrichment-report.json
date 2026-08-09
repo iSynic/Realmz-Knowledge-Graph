@@ -1,0 +1,42 @@
+{
+  "counts": {
+    "appleDoubleFiles": 0,
+    "appleSingleFiles": 0,
+    "nameMatchedCandidates": 7,
+    "providenceOverlapEntries": 3303,
+    "providenceOverlapForkFiles": 28,
+    "rawResourceForks": 51,
+    "resourceEntries": 6341,
+    "resourceTypes": 61,
+    "scannedFiles": 888,
+    "scenarioSupportFiles": 16,
+    "semanticScenarioFiles": 464
+  },
+  "diagnostics": [],
+  "generatedAt": "2026-08-09T07:16:15.473Z",
+  "graphDeltas": {
+    "edges": 2087,
+    "layers": 0,
+    "nodes": 119,
+    "tourSteps": 1
+  },
+  "phase": "postmerge",
+  "schemaVersion": 1,
+  "skippedFiles": [],
+  "status": "passed",
+  "validation": {
+    "checks": [
+      "inventory-schema",
+      "locked-counts",
+      "provenance",
+      "privacy",
+      "providence-overlap",
+      "subgraph-topology",
+      "connectivity",
+      "base-preservation",
+      "layer-membership",
+      "dashboard-tour"
+    ],
+    "passed": true
+  }
+}

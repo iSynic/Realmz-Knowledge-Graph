@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "realmzCommit": "4089d550ab606172bac850ac055677c36c6ff547",
+  "understandAnythingVersion": "2.9.4",
+  "understandAnythingCommit": "fe8c5bc591716aafd79b4765549328f08ef5a52e",
+  "pagesBasePath": "/Realmz-Knowledge-Graph/",
+  "knowledgeGraphSha256": "e4ea268858f59c6e70d8428220bb7006e0b23e0b99161a06fcf7a16962d50b0e"
+}

@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-08-09T07:16:15.473Z",
+  "generators": {
+    "contract": "1.0.0",
+    "inventory": "1.0.0",
+    "merger": "merge-subdomain-graphs.py",
+    "providenceBridge": "1.0.0",
+    "subgraph": "1.0.0",
+    "validator": "1.0.0"
+  },
+  "hashes": {
+    "baseGraphSha256": "e3a12af168a9c6dd81dacdef6b9a7d896ff7c16cc85d162b4932f084d3dd1e6a",
+    "inventorySha256": "12377b0f227497039922946ee63bf4d483b346d37371a5581478a69b0de5d877",
+    "mergedGraphSha256": "e4ea268858f59c6e70d8428220bb7006e0b23e0b99161a06fcf7a16962d50b0e",
+    "subgraphSha256": "28826adf06a786c808d8453d1c7a3d3cc4e44e47fd8cfc9e1aef9a632800cdd6"
+  },
+  "providenceCommit": "46bccb36377741eba29010b232dcbbc54bf56c8b",
+  "realmzCommit": "4089d550ab606172bac850ac055677c36c6ff547",
+  "schemaVersion": 1
+}

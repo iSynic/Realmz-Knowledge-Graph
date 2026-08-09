@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+
+# Reproducible Rust build output. Never publish the multi-gigabyte cache.
+.ua/tools/providence-bridge/target/
+
+# Local dashboard and package-manager caches.
+node_modules/
+dist/
