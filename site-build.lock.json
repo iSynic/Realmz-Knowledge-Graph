@@ -8,5 +8,7 @@
   "sourceManifestSha256": "1183c090042ea30f48faf36b37806274e04f7b05907288a6cf90a1156a8c2774",
   "sourceFileCount": 217,
   "sourceBytes": 1812435,
-  "staticSourceSentinelReplacements": 2
+  "staticSourceSentinelReplacements": 2,
+  "staticSourceAssetVersion": "660d820fd0dd",
+  "versionedJavaScriptReferences": 40
 }

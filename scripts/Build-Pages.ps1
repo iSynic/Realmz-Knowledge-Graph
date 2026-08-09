@@ -101,6 +101,27 @@ try {
     }
     $entryBundleText = $entryBundleText.Replace($demoSentinel, $staticSentinel)
     [System.IO.File]::WriteAllText($entryBundlePath, $entryBundleText, [System.Text.UTF8Encoding]::new($false))
+    $entryBundleHash = (Get-FileHash -LiteralPath $entryBundlePath -Algorithm SHA256).Hash.ToLowerInvariant()
+    $staticSourceAssetVersion = $entryBundleHash.Substring(0, 12)
+
+    # Lazy dashboard chunks import the entry bundle, so renaming only the entry
+    # breaks that cycle. Version every relative JavaScript import with one stable
+    # query instead; this keeps module identities coherent while bypassing stale
+    # browser and CDN cache entries after post-processing Vite output.
+    $versionedJavaScriptReferences = 0
+    $relativeJavaScriptPattern = '(?<quote>["''])(?<url>\./[^"''?]+\.js)\k<quote>'
+    Get-ChildItem -LiteralPath (Join-Path $siteRoot "assets") -Filter "*.js" -File | ForEach-Object {
+        $bundleText = [System.IO.File]::ReadAllText($_.FullName)
+        $bundleText = [regex]::Replace($bundleText, $relativeJavaScriptPattern, {
+            param($match)
+            $script:versionedJavaScriptReferences += 1
+            return $match.Groups['quote'].Value + $match.Groups['url'].Value + '?v=' + $staticSourceAssetVersion + $match.Groups['quote'].Value
+        })
+        [System.IO.File]::WriteAllText($_.FullName, $bundleText, [System.Text.UTF8Encoding]::new($false))
+    }
+    if ($versionedJavaScriptReferences -lt 1) {
+        throw "No JavaScript module references were versioned."
+    }
 
     $remainingDemoSentinels = 0
     Get-ChildItem -LiteralPath (Join-Path $siteRoot "assets") -Filter "*.js" -File | ForEach-Object {
@@ -119,6 +140,9 @@ try {
         throw "Could not find the dashboard module script in generated index.html."
     }
     $indexText = $indexText.Replace($moduleMarker, $adapterTag + $moduleMarker)
+    $htmlJavaScriptReferencePattern = '(src|href)="([^"]+\.js)"'
+    $htmlJavaScriptReplacement = '$1="$2?v=' + $staticSourceAssetVersion + '"'
+    $indexText = [regex]::Replace($indexText, $htmlJavaScriptReferencePattern, $htmlJavaScriptReplacement)
     $indexText = $indexText.Replace("`r`n", "`n").Replace("`r", "`n")
     [System.IO.File]::WriteAllText(
         $indexPath,
@@ -144,6 +168,8 @@ try {
         sourceFileCount = $snapshotSummary.fileCount
         sourceBytes = $snapshotSummary.totalSizeBytes
         staticSourceSentinelReplacements = $sentinelCount
+        staticSourceAssetVersion = $staticSourceAssetVersion
+        versionedJavaScriptReferences = $versionedJavaScriptReferences
     }
     $lockText = ($lock | ConvertTo-Json -Depth 3) + "`n"
     [System.IO.File]::WriteAllText($buildLockPath, $lockText.Replace("`r`n", "`n"), [System.Text.UTF8Encoding]::new($false))
